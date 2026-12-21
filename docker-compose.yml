@@ -1,0 +1,12 @@
+services:
+  discord-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+    ports:
+      # Put behind an HTTPS reverse proxy before exposing publicly.
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
